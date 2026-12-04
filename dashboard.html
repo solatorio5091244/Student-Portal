@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal - Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="school-badge">SP</div>
+      <span class="brand-text">Student Portal</span>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" id="themeToggleBtn" class="theme-pill">☀ Light</button>
+      <button type="button" id="logoutBtn" class="btn-logout-sm">Logout</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- HOME TAB -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="page-head">
+        <h2>Dashboard</h2>
+        <p class="subtitle-meta">2nd Semester 2026–2027 · San Carlos Campus</p>
+      </div>
+
+      <!-- Welcome Banner -->
+      <div class="welcome-card">
+        <p class="welcome-tag">Welcome Back</p>
+        <h3 id="portalStudentName" class="welcome-name">Jericho T. Solatorio</h3>
+        <p class="welcome-desc">
+          Manage your academic life with ease: view your grades, check your class schedule,
+          see your fees and prepare for pre-enrollment. Stay organized and take charge of your success.
+        </p>
+        <div id="portalIdPill" class="id-pill">● 2024-0465-R · San Carlos</div>
+      </div>
+
+      <!-- 2x2 Status Grid -->
+      <div class="status-grid">
+        <div class="status-card">
+          <div class="status-top">
+            <span>Pre-<br />Enrollment:</span>
+            <span class="status-icon red">▢</span>
+          </div>
+          <strong class="status-val red">Closed</strong>
+        </div>
+
+        <div class="status-card">
+          <div class="status-top">
+            <span>Faculty<br />Evaluation:</span>
+            <span class="status-icon green">◎</span>
+          </div>
+          <strong class="status-val green">Open</strong>
+        </div>
+
+        <div class="status-card">
+          <div class="status-top">
+            <span>This Semester:</span>
+            <span class="status-icon green">🎓</span>
+          </div>
+          <strong id="portalSection" class="status-val white">BSIT 3-C</strong>
+        </div>
+
+        <div class="status-card">
+          <div class="status-top">
+            <span>Account<br />Balance:</span>
+            <span class="status-icon green">🧾</span>
+          </div>
+          <strong id="portalBalance" class="status-val white">63,345.00</strong>
+        </div>
+      </div>
+
+      <!-- Student Management Records -->
+      <div class="records-panel">
+        <div class="records-header">
+          <div>
+            <h3>Student Records</h3>
+            <p class="records-sub" id="sessionEmailText">Checking session...</p>
+          </div>
+          <div class="records-btns">
+            <button type="button" id="openAddModalBtn" class="btn-green">+ Add Student</button>
+            <button type="button" id="toggleSearchBtn" class="btn-dark-outline">🔍 Search</button>
+          </div>
+        </div>
+
+        <div id="searchBarWrap" class="search-wrap hidden">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search ID, Name, Course, or Year..."
+          />
+          <button type="button" id="clearSearchBtn" class="btn-clear">Clear</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="portal-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Year</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody">
+              <tr>
+                <td colspan="5" class="empty-cell">Loading student records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRADES TAB -->
+    <section id="tab-grades" class="tab-panel">
+      <div class="page-head grades-head">
+        <div>
+          <h2>Grades</h2>
+          <p class="subtitle-meta">2nd Semester 2026–2027 · Academic Standing</p>
+        </div>
+        <button type="button" id="openAddGradeBtn" class="btn-green">+ Add Grade</button>
+      </div>
+
+      <div id="gradesListContainer" class="info-box">
+        <p class="empty-cell">Loading grades...</p>
+      </div>
+    </section>
+
+    <!-- SERVICES TAB -->
+    <section id="tab-services" class="tab-panel">
+      <div class="page-head">
+        <h2>Services</h2>
+        <p class="subtitle-meta">Student Requests &amp; Campus Tools</p>
+      </div>
+
+      <div class="status-grid">
+        <div class="status-card">
+          <strong>Certificate of Registration</strong>
+          <p class="muted-sm">Download or view current semester COR.</p>
+        </div>
+        <div class="status-card">
+          <strong>Class Schedule</strong>
+          <p class="muted-sm">Mon–Fri · BSIT 3-C Room Assignments.</p>
+        </div>
+        <div class="status-card">
+          <strong>Statement of Account</strong>
+          <p class="muted-sm">Current Balance: ₱63,345.00</p>
+        </div>
+        <div class="status-card">
+          <strong>Faculty Evaluation</strong>
+          <p class="muted-sm green">Currently Open</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ID CARD TAB -->
+    <section id="tab-idcard" class="tab-panel">
+      <div class="page-head">
+        <h2>Digital Student ID</h2>
+        <p class="subtitle-meta">San Carlos Campus</p>
+      </div>
+
+      <div class="welcome-card id-card-box">
+        <p class="welcome-tag">OFFICIAL STUDENT PASS</p>
+        <h3 id="idCardName" class="welcome-name">Jericho T. Solatorio</h3>
+        <p id="idCardNumber" class="id-card-num">ID: 2024-0465-R</p>
+        <p class="welcome-desc">Course / Section: BSIT 3-C · Status: Enrolled</p>
+      </div>
+    </section>
+
+    <!-- PROFILE TAB -->
+    <section id="tab-profile" class="tab-panel">
+      <div class="page-head">
+        <h2>Student Profile</h2>
+        <p class="subtitle-meta">Account &amp; Portal Settings</p>
+      </div>
+
+      <div class="info-box">
+        <p><strong>Name:</strong> <span id="profileName">Jericho T. Solatorio</span></p>
+        <p><strong>Student ID:</strong> <span id="profileId">2024-0465-R</span></p>
+        <p><strong>Section:</strong> BSIT 3-C</p>
+        <p><strong>Email:</strong> <span id="profileEmail">Loading...</span></p>
+        <button type="button" id="profileLogoutBtn" class="btn-logout-full">Sign Out</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Green Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" data-tab="tab-home">
+      <span class="nav-ico">▦</span>
+      <span>Home</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="tab-grades">
+      <span class="nav-ico">🎓</span>
+      <span>Grades</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="tab-services">
+      <span class="nav-ico">🗄</span>
+      <span>Services</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="tab-idcard">
+      <span class="nav-ico">🪪</span>
+      <span>ID Card</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="tab-profile">
+      <span class="nav-ico">👤</span>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- Add / Edit Student Modal -->
+  <div id="studentModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add Student</h3>
+        <button type="button" id="closeModalBtn" class="modal-x">&times;</button>
+      </div>
+
+      <form id="studentForm" class="modal-form">
+        <input type="hidden" id="editDocId" />
+
+        <label>Student ID</label>
+        <input type="text" id="inpId" placeholder="e.g. 2024-0465-R" required />
+
+        <label>Full Name</label>
+        <input type="text" id="inpName" placeholder="e.g. Jericho T. Solatorio" required />
+
+        <label>Course</label>
+        <select id="inpCourse" required>
+          <option value="">Select Course</option>
+          <option value="BSIT">BSIT</option>
+          <option value="BSCS">BSCS</option>
+          <option value="BSIS">BSIS</option>
+          <option value="BSED">BSED</option>
+        </select>
+
+        <label>Year Level</label>
+        <select id="inpYear" required>
+          <option value="">Select Year</option>
+          <option value="1st Year">1st Year</option>
+          <option value="2nd Year">2nd Year</option>
+          <option value="3rd Year">3rd Year</option>
+          <option value="4th Year">4th Year</option>
+        </select>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelModalBtn" class="btn-cancel">Cancel</button>
+          <button type="submit" id="saveStudentBtn" class="btn-green">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Grade Modal -->
+  <div id="gradeModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="gradeModalTitle">Add Grade</h3>
+        <button type="button" id="closeGradeModalBtn" class="modal-x">&times;</button>
+      </div>
+
+      <form id="gradeForm" class="modal-form">
+        <input type="hidden" id="editGradeId" />
+
+        <label>Subject Code &amp; Title</label>
+        <input
+          type="text"
+          id="inpSubject"
+          placeholder="e.g. IT 304 - Capstone Project"
+          required
+        />
+
+        <label>Section &amp; Units</label>
+        <input
+          type="text"
+          id="inpSectionUnits"
+          placeholder="e.g. BSIT 3-C · 3.0 Units"
+          required
+        />
+
+        <label>Grade (e.g. 1.00 - 5.00)</label>
+        <input
+          type="text"
+          id="inpGradeValue"
+          placeholder="e.g. 1.50"
+          required
+        />
+
+        <div class="modal-actions">
+          <button type="button" id="cancelGradeModalBtn" class="btn-cancel">Cancel</button>
+          <button type="submit" id="saveGradeBtn" class="btn-green">Save Grade</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
